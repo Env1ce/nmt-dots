@@ -1,0 +1,11 @@
+{
+  "name": "Мій НМТ — підготовка до тесту",
+  "short_name": "Мій НМТ",
+  "display": "standalone", "lang": "uk",
+  "start_url": "./", "scope": "./",
+  "theme_color": "#ffffff", "background_color": "#f7f9f8",
+  "icons": [
+    {"src":"assets/app192.png","type":"image/png","sizes":"192x192"},
+    {"src":"assets/app512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+  ]
+}
