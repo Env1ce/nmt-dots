@@ -48,8 +48,28 @@ public final class Reminder extends BroadcastReceiver {
     }
     @Override public void onReceive(Context c,Intent i){
         SharedPreferences p=prefs(c);
-        if(TICK.equals(i.getAction()) && p.getInt("minutes",30)>0 &&
-            Plan.active(ZonedDateTime.now(Plan.ZONE),p.getString("done",""))) show(c,false);
         plan(c,true);
+        if(!TICK.equals(i.getAction()) || p.getInt("minutes",30)==0 ||
+            !Plan.active(ZonedDateTime.now(Plan.ZONE),p.getString("done",""))) return;
+        // Check for a desktop completion even if the user has not opened the phone app.
+        PendingResult result=goAsync();
+        new Thread(()->{
+            try {
+                java.util.concurrent.FutureTask<Boolean> read=new java.util.concurrent.FutureTask<>(()->{
+                    try(SnapshotGit git=new SnapshotGit(c.getFilesDir())){
+                        String json=git.fetch();
+                        return json!=null && new org.json.JSONObject(json).getJSONObject("visits").has(today());
+                    }
+                });
+                new Thread(read).start();
+                try {
+                    if(read.get(7,java.util.concurrent.TimeUnit.SECONDS)){
+                        p.edit().putString("done",today()).apply();
+                        plan(c,true);
+                    }
+                } catch(Exception unavailable){read.cancel(true);}
+                if(p.getInt("minutes",30)>0 && Plan.active(ZonedDateTime.now(Plan.ZONE),p.getString("done",""))) show(c,false);
+            } finally {result.finish();}
+        }).start();
     }
 }

@@ -2,6 +2,14 @@ $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot\.."
 $dest=Join-Path $env:LOCALAPPDATA 'Programs\MiiNMT'
 New-Item -ItemType Directory -Force $dest,build | Out-Null
+& ./sync/deps.ps1
+if(!$env:JAVA_HOME){$env:JAVA_HOME="$env:ProgramFiles\Android\openjdk\jdk-21.0.8"}
+New-Item -ItemType Directory -Force "$dest\sync\worker" | Out-Null
+Copy-Item build/deps/*.jar,build/deps/LICENSE*.txt "$dest\sync" -Force
+$sources=(Get-ChildItem sync -Filter *.java).FullName
+& "$env:JAVA_HOME\bin\javac.exe" --release 8 -encoding UTF-8 -classpath 'build\deps\*' -d "$dest\sync\worker" @sources
+if($LASTEXITCODE){throw 'Sync compilation failed'}
+"$env:JAVA_HOME\bin\java.exe" | Set-Content -Encoding utf8 "$dest\sync\runtime.txt"
 if(!(Test-Path build/webview2.zip)){
   Invoke-WebRequest 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4402.50/microsoft.web.webview2.1.0.4402.50.nupkg' -OutFile build/webview2.zip
 }

@@ -12,9 +12,16 @@ import java.io.*;
 public final class Study extends Activity {
     private WebView web;
     private WebMessagePort port;
+    private final java.util.concurrent.ExecutorService worker=java.util.concurrent.Executors.newSingleThreadExecutor();
     private static final String ORIGIN="https://appassets.androidplatform.net", BASE=ORIGIN+"/";
     @Override public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        worker.execute(()->{
+            try {
+                SnapshotGit.provision(getFilesDir(),new File(getExternalFilesDir(null),"progress.pub"));
+            }
+            catch(Exception e){android.util.Log.w("NMT","Device key unavailable: "+e.getClass().getSimpleName());}
+        });
         web=new WebView(this);
         android.widget.FrameLayout holder=new android.widget.FrameLayout(this);
         holder.setBackgroundColor(0xffffffff);
@@ -71,7 +78,7 @@ public final class Study extends Activity {
             }
         });
         Reminder.plan(this,false);
-        web.loadUrl(BASE+("practice".equals(getIntent().getAction())?"#practice":
+        web.loadUrl(BASE+(bundle!=null ? "#resume" : "practice".equals(getIntent().getAction())?"#practice":
                 "android.intent.action.APPLICATION_PREFERENCES".equals(getIntent().getAction())?"#settings":""));
         if(Build.VERSION.SDK_INT>=33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED &&
                 !Reminder.prefs(this).getBoolean("asked",false)){
@@ -81,6 +88,21 @@ public final class Study extends Activity {
     }
     private void command(String message) {
         if(message==null) return;
+        if(message.startsWith("sync:")){
+            worker.execute(()->{
+                String reply;
+                try {
+                    reply="progress:"+Progress.exchange(getFilesDir(),message.substring(5));
+                    android.util.Log.i("NMT","Progress synchronized");
+                }catch(Exception | LinkageError e){
+                    android.util.Log.w("NMT","Sync deferred: "+e.getClass().getSimpleName());
+                    reply="progress:offline";
+                }
+                final String data=reply;
+                runOnUiThread(()->{if(port!=null)port.postMessage(new WebMessage(data));});
+            });
+            return;
+        }
         SharedPreferences p=Reminder.prefs(this);
         if(message.equals("done")){
             p.edit().putString("done",Reminder.today()).apply();
@@ -104,6 +126,8 @@ public final class Study extends Activity {
     }
     @Override public void onNewIntent(Intent i){
         super.onNewIntent(i);
+        if("ua.env1ce.nmt.SYNC".equals(i.getAction()) && port!=null)
+            web.evaluateJavascript("window.dispatchEvent(new Event('online'))",null);
         if("practice".equals(i.getAction())) web.evaluateJavascript("location.hash='practice'",null);
         if("android.intent.action.APPLICATION_PREFERENCES".equals(i.getAction())) web.evaluateJavascript("location.hash='settings'",null);
         if(Intent.ACTION_MAIN.equals(i.getAction()) && "android.intent.action.APPLICATION_PREFERENCES".equals(getIntent().getAction())) web.evaluateJavascript("location.hash='home'",null);
@@ -112,5 +136,5 @@ public final class Study extends Activity {
     @Override public void onBackPressed(){if(web.canGoBack()) web.goBack();else super.onBackPressed();}
     @Override protected void onPause(){web.onPause();super.onPause();}
     @Override protected void onResume(){super.onResume();web.onResume();sendState();}
-    @Override protected void onDestroy(){if(port!=null)port.close();web.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){if(port!=null)port.close();port=null;worker.shutdown();web.destroy();super.onDestroy();}
 }

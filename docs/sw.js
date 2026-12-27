@@ -1,5 +1,5 @@
-const cacheName='nmt-dots-2'
-const files=['./','./index.html','./app.js','./course.js','./style.css','./manifest.webmanifest','./starter.json',
+const cacheName='nmt-dots-3'
+const files=['./','./index.html','./app.js','./course.js','./progress.js','./style.css','./manifest.webmanifest','./starter.json',
   ...['app192.png','app512.png','icons.svg','mark.svg','cyrillic.woff2','cyrillic-ext.woff2','latin.woff2','subjects.webp','trail.webp'].map(file=>'./assets/'+file)]
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(cacheName).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())
