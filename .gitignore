@@ -4,3 +4,9 @@ Thumbs.db
 *.tmp
 .env
 /day.json
+/media/
+/build/
+*.jks
+*.p12
+*.apk
+*.keystore

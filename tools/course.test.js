@@ -13,7 +13,9 @@ test('reject malformed updates',()=>{
     l=>l.subject='math',l=>l.youtube='https://bad.video/',
     l=>l.questions[1].answer=42,l=>l.questions[0].options=[],
     l=>l.questions[0].type='html',l=>l.sections=[],
-    l=>l.minutes=-1,l=>l.title=' ',l=>l.questions[1].explanation=null
+    l=>l.minutes=-1,l=>l.title=' ',l=>l.questions[1].explanation=null,
+    l=>l.guess.answer=100,l=>l.sections[0].photo='https://untrusted.example/file.jpg',
+    l=>l.sections[0].alt='',l=>l.sections[0].credit=''
   ]){
     const bad=structuredClone(feed)
     change(bad.days[0].lessons[0])

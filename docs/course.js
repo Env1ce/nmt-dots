@@ -23,6 +23,17 @@ export function validate(feed) {
       require(string(l.title,90) && Number.isInteger(l.minutes) && l.minutes >= 1 && l.minutes <= 120, key + ' title/minutes')
       require(l.youtube === undefined || (typeof l.youtube === 'string' && /^[\w-]{11}$/.test(l.youtube)), key + ' youtube')
       require(list(l.sections, 1, 12) && l.sections.every(s=>string(s?.heading,120) && string(s.text)), key + ' sections')
+      for(const s of l.sections) {
+        if(s.photo!==undefined){
+          require(string(s.photo,600) && /^https:\/\/(?:upload\.wikimedia\.org\/wikipedia\/commons\/|raw\.githubusercontent\.com\/Env1ce\/nmt-dots\/content\/media\/)[\w%,.()/-]+\.(jpg|png|webp|jpeg)$/i.test(s.photo) &&
+            !s.photo.includes('..') && string(s.alt,300) && string(s.credit,240),key+' photo')
+        }
+      }
+      if(l.guess!==undefined){
+        const g=l.guess
+        require(string(g?.prompt,300) && list(g.options,2,4) && g.options.every(o=>string(o,140)) &&
+          Number.isInteger(g.answer) && g.answer>=0 && g.answer<g.options.length && string(g.why,600),key+' guess')
+      }
       require(list(l.questions, 3, 20), key + ' questions')
       l.questions.forEach((q,i)=>{
         const at = key + ' #' + (i+1)

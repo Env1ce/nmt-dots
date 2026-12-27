@@ -31,6 +31,18 @@ const daysLabel = n => n+' '+plural(n,{one:'день',few:'дні',many:'дні�
 const tasksLabel = n => n+' '+plural(n,{one:'завдання',few:'завдання',many:'завдань'})
 const state = read('progress',{records:{},stars:[],visits:[]})
 const save = ()=>store('progress',state)
+let nativePort, reminder
+const android=location.hostname==='appassets.androidplatform.net'
+if(android) addEventListener('message',event=>{
+  if(event.data!=='nmt-native'||!event.ports.length||event.source) return
+  nativePort=event.ports[0]
+  nativePort.onmessage=msg=>{
+    const [minutes,enabled,day]=msg.data.split(',')
+    reminder={minutes:Number(minutes),allowed:enabled==='true',day}
+    if(day!==dateKey() && state.visits.includes(dateKey())) nativePort.postMessage('done')
+    if(screen==='settings') render()
+  }
+})
 const record = l=>state.records[l.id] ||= {}
 const done = l=>!!record(l).result
 const saved = l=>state.stars.includes(l.id)
@@ -124,9 +136,19 @@ function stats() {
     <p class="sub">Точність враховує останню завершену спробу кожного уроку. Заверши хоча б один тест за день, щоб продовжити серію.</p>
     ${finished.length?`<h2>Результати тестів</h2><section class="panel">${finished.map(l=>`<a class="between resultlink" href="#result/${l.id}">${safe(l.title)}<span>${score(l,record(l).result)}/${l.questions.length} ${icon('ChevronRight')}</span></a>`).join('')}</section>`:'<a class="action" href="#home">До уроків</a>'}`
 }
+function reminderSettings(){
+  if(!reminder) return ''
+  return `<section class="panel">
+    <h2>Нагадування</h2>
+    <p>Щодня з 09:00 до 22:00 за Києвом. Заверши один тест на цьому телефоні, і до завтра буде тиша.</p>
+    <label>Повторювати <select id="interval">${[15,30,60,0].map(n=>`<option value="${n}" ${n===reminder.minutes?'selected':''}>${n?'кожні '+n+' хв':'Вимкнено'}</option>`).join('')}</select></label>
+    <p>${!reminder.allowed?'Сповіщення заборонені в Android.':!reminder.minutes?'Нагадування вимкнено.':reminder.day===dateKey()?'Сьогодні вже виконано. Наступне нагадування завтра.':'Нагадування активні. Android може затримувати сповіщення.'}</p>
+    <button class="outline" data-native="${reminder.allowed?'test':'settings'}">${reminder.allowed?'Тестове сповіщення':'Дозволити в Android'}</button>
+  </section>`
+}
 function settings() {
   const last=read('synced',0)
-  return `<h1>Налаштування</h1>
+  return `<h1>Налаштування</h1>${reminderSettings()}
   <section class="panel">
     <h2>Матеріали з GitHub</h2>
     <p>Останній набір уроків · ${today[0].date.split('-').reverse().join('.')}</p>
@@ -134,12 +156,12 @@ function settings() {
     <button id="refresh" class="action" ${fetching?'disabled':''}>${icon('RefreshCw')}${fetching?'Перевіряємо…':'Оновити уроки'}</button>
     <p><a class="link" href="${repo}/tree/content" target="_blank" rel="noopener">Джерело уроків ${icon('ExternalLink')}</a></p>
   </section>
-  <section class="panel"><h2>Установити на телефон</h2>
+  ${android?'':`<section class="panel"><h2>Установити на телефон</h2>
     ${install?'<button class="action" id="install">Установити</button>':''}
     <p><b>iPhone</b> · У Safari відкрий меню «Поширити» й вибери «На початковий екран».</p>
     <p><b>Android</b> · У меню Chrome вибери «Додати на головний екран» або «Установити застосунок».</p>
     <p class="sub">Прогрес і закладки зберігаються в цьому браузері на пристрої. Після першого завантаження можна читати й виконувати тести офлайн. Для відео й нових уроків потрібен інтернет.</p>
-  </section>`
+  </section>`}`
 }
 function back(l) {
   const from=read('from', 'home')
@@ -149,9 +171,15 @@ function lesson(l) {
   return `${back(l)}
     <article class="panel reading ${l.subject}"><div class="subject">${subjects[l.subject]} · ${l.minutes} хв</div>
     <h1>${safe(l.title)}</h1>
+    ${l.guess?`<section class="guess"><div class="subject">Перша здогадка · без оцінки</div>
+      <h2>${safe(l.guess.prompt)}</h2>
+      ${l.guess.options.map((o,i)=>`<button class="option" data-guess="${i}"><span>${'АБВГ'[i]}</span>${safe(o)}</button>`).join('')}
+      <div role="status"></div></section>`:''}
     ${l.youtube?`<details><summary>${icon('CirclePlay')}Переглянути відеоурок ${icon('ChevronDown')}</summary>
       <div id="video"></div><a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${l.youtube}">Відкрити на YouTube ${icon('ExternalLink')}</a></details>`:''}
-    ${l.sections.map(s=>`<h2>${safe(s.heading)}</h2><p>${safe(s.text)}</p>`).join('')}
+    ${l.sections.map(s=>`<h2>${safe(s.heading)}</h2>
+      ${s.photo?`<figure><img loading="lazy" alt="${safe(s.alt)}" src="${safe(s.photo)}"><figcaption>${safe(s.credit)}</figcaption></figure>`:''}
+      <p>${safe(s.text)}</p>`).join('')}
     <div class="bottom"><a class="action" href="#quiz/${l.id}">${ongoing(l)?'Продовжити тест':done(l)?'Повторити тест':'Перейти до тесту'} ${icon('ArrowRight')}</a>
     ${done(l)?`<a class="link" href="#result/${l.id}">Результат</a>`:tasksLabel(l.questions.length)}</div></article>`
 }
@@ -197,6 +225,12 @@ function render(top=false) {
   all=lessonsOf(feed,dateKey())
   today=all.slice(0,4)
   const [page,id]=location.hash.slice(1).split('/')
+  if(page==='practice'){
+    const next=all.find(ongoing)||today.find(l=>!done(l))||today[0]
+    history.replaceState(null,'','#'+(ongoing(next)?'quiz/':'lesson/')+next.id)
+    render(true)
+    return
+  }
   current=['lesson','quiz','result'].includes(page) && all.find(l=>l.id===id)
   screen=current || Object.hasOwn(pages,page) || page==='settings' ? page : 'home'
   if (screen==='result' && !done(current)) screen='lesson'
@@ -207,7 +241,7 @@ function render(top=false) {
   main.innerHTML={home,library,stats,settings,lesson,quiz,result}[screen](current)
   if (screen==='lesson' && $('details')) {
     $('details').ontoggle=e=>{
-      $('#video').innerHTML=e.target.open ? `<iframe title="Відеоурок" src="https://www.youtube-nocookie.com/embed/${current.youtube}?playsinline=1" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>` : ''
+      if(e.target.isConnected) $('#video').innerHTML=e.target.open ? `<iframe title="Відеоурок" src="https://www.youtube-nocookie.com/embed/${current.youtube}?playsinline=1" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>` : ''
     }
   }
   if (top) {
@@ -215,7 +249,11 @@ function render(top=false) {
     main.animate([{opacity:0.6,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:190})
   }
 }
+main.addEventListener('change',e=>{
+  if(e.target.id==='interval') nativePort?.postMessage(e.target.value)
+})
 main.addEventListener('input',e=>{
+  if(e.target.id==='interval') return
   if(e.target.type==='search'){query=e.target.value; $('#list').innerHTML=results()}
   if(e.target.tagName==='SELECT'){filter=e.target.value; $('#list').innerHTML=results()}
   if(e.target.id==='number'){
@@ -227,6 +265,17 @@ main.addEventListener('input',e=>{
 main.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b) return
+  if(b.dataset.native) nativePort?.postMessage(b.dataset.native)
+  if(b.dataset.guess!==undefined){
+    const g=current.guess
+    const ok=Number(b.dataset.guess)===g.answer
+    for(const el of main.querySelectorAll('[data-guess]')){
+      el.disabled=true
+      if(Number(el.dataset.guess)===g.answer) el.classList.add('right')
+      else if(el===b) el.classList.add('wrong')
+    }
+    $('.guess [role="status"]').textContent=(ok?'Влучно! ':'Ось у чому річ. ')+g.why
+  }
   if(b.id==='refresh') sync(true)
   if(b.id==='install') install?.prompt()
   if(b.id==='saved'){onlySaved=!onlySaved; render()}
@@ -261,6 +310,7 @@ main.addEventListener('submit',e=>{
     delete r.attempt
     if(!state.visits.includes(dateKey())) state.visits.push(dateKey())
     save()
+    nativePort?.postMessage('done')
     location.replace('#result/'+current.id)
   } else {
     a.i++
@@ -307,7 +357,7 @@ try {feed=validate(read('lessons',null))} catch {}
 if(!feed) {
   try {feed=validate(await (await fetch('./starter.json')).json())} catch {}
 }
-if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>notice('Офлайн-режим недоступний'))
+if('serviceWorker' in navigator && !android && location.hostname!=='nmt.local') navigator.serviceWorker.register('./sw.js').catch(()=>notice('Офлайн-режим недоступний'))
 if(feed) render()
 if(feed) sync()
 else await sync()

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
-import { join } from 'node:path'
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, lstatSync } from 'node:fs'
+import { join, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { validate } from '../docs/course.js'
 
@@ -11,6 +11,25 @@ if (!file || (flag && flag !== '--push') || rest.length) {
 }
 const parse = path => JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
 const day = parse(file)
+const media = new Map()
+for (const lesson of day.lessons || []) {
+  for (const s of lesson.sections || []) {
+    if (typeof s.photo !== 'string' || !s.photo.startsWith('media/')) continue
+    const name=s.photo.slice(6)
+    if (!/^[a-z0-9_-]{1,70}\.(png|jpe?g|webp)$/.test(name)) throw Error('Некоректне ім’я файлу')
+    const folder=join(dirname(file),'media')
+    const source=join(folder,name)
+    if (lstatSync(folder).isSymbolicLink() || !lstatSync(source).isFile() || lstatSync(source).size>2000000)
+      throw Error('Потрібне зображення до 2 МБ')
+    const bytes=readFileSync(source)
+    const valid=name.endsWith('.png') ? bytes.subarray(0,8).toString('hex')==='89504e470d0a1a0a'
+      : name.endsWith('.webp') ? bytes.toString('ascii',0,4)==='RIFF' && bytes.toString('ascii',8,12)==='WEBP'
+      : bytes.subarray(0,3).toString('hex')==='ffd8ff'
+    if(!valid) throw Error('Формат зображення не збігається з назвою')
+    media.set(name,bytes)
+    s.photo='https://raw.githubusercontent.com/Env1ce/nmt-dots/content/media/'+day.date+'/'+name
+  }
+}
 validate({version:1,days:[day]})
 console.log('Формат перевірено.', day.date)
 for (const {youtube} of day.lessons) {
@@ -37,6 +56,12 @@ if (flag === '--push') {
     } else {
       feed.days.push(day)
       validate(feed)
+      if(media.size){
+        const folder=join(dir,'media',day.date)
+        mkdirSync(folder,{recursive:true})
+        for(const [name,bytes] of media) writeFileSync(join(folder,name),bytes,{flag:'wx'})
+        git('add','--','media/'+day.date)
+      }
       writeFileSync(path,JSON.stringify(feed,null,2)+'\n')
       git('add','--','lessons.json')
       git('-c','user.name=NMT Lessons','-c','user.email=noreply@github.com','commit','-m','Lessons '+day.date)
