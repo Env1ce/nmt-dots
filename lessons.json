@@ -721,6 +721,348 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "lessons": [
+        {
+          "subject": "history",
+          "title": "Русь: навіщо Олегу Київ, а Ігорю данина?",
+          "minutes": 12,
+          "guess": {
+            "prompt": "У середньовічній стратегії ти маєш вибрати столицю. Де зручніше контролювати торгівлю?",
+            "options": [
+              "Далеко від річок",
+              "На великому торговому шляху",
+              "У глухому лісі"
+            ],
+            "answer": 1,
+            "why": "Київ лежав на Дніпрі — важливій ланці шляху між Балтійським і Чорним морями."
+          },
+          "sections": [
+            {
+              "heading": "Карта в голові",
+              "text": "Північ → Дніпро → Київ → Чорне море → Візантія.\nПоляни жили в Середньому Подніпров’ї, древляни — на Поліссі. Київ був важливим центром полян."
+            },
+            {
+              "heading": "Олег: об’єднати й торгувати",
+              "text": "882 — Олег захоплює Київ (за літописом) → об’єднання північних і південних земель Русі.\n911 — договір із Візантією → вигідні умови торгівлі."
+            },
+            {
+              "heading": "Ігор: коли податки мають межу",
+              "text": "Полюддя = князь із дружиною об’їжджає підвладні землі по данину.\n941 — невдалий похід Ігоря на Візантію; 944 — новий договір.\n945 (літописна дата) — повторна вимога данини → повстання древлян → загибель Ігоря → Ольжині реформи."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Яка подія за літописом пов’язана з 882 роком?",
+              "options": [
+                "Хрещення Русі",
+                "Захоплення Києва Олегом",
+                "Укладення договору Ігоря з Візантією",
+                "Виникнення Запорозької Січі"
+              ],
+              "answer": 1,
+              "explanation": "882 — традиційна дата приходу Олега до Києва."
+            },
+            {
+              "type": "choice",
+              "prompt": "Уяви купця з Русі: договір із Візантією дав йому вигідніші умови торгівлі. Чий договір датовано 911 роком?",
+              "options": [
+                "Володимира",
+                "Ігоря",
+                "Олега",
+                "Святослава"
+              ],
+              "answer": 2,
+              "explanation": "Олег уклав договір 911 року, Ігор — 944 року."
+            },
+            {
+              "type": "choice",
+              "prompt": "Князь із дружинниками вирушає від одного племінного центру до іншого, щоб отримати данину. Як називають такий об’їзд?",
+              "options": [
+                "Полюддя",
+                "Віче",
+                "Погост",
+                "З’їзд князів"
+              ],
+              "answer": 0,
+              "explanation": "Полюддя — об’їзд земель для збирання данини. Адаптовано з УЦОЯО, НМТ-2026, №2: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_istoriya-Ukrayiny_demo.pdf#page=2"
+            },
+            {
+              "type": "choice",
+              "prompt": "Ольга впорядкувала розміри данини й місця її збирання. Яка подія стала поштовхом до цих змін?",
+              "options": [
+                "Укладення Люблінської унії",
+                "Хрещення Русі",
+                "Договір Олега 911 року",
+                "Загибель Ігоря від рук древлян"
+              ],
+              "answer": 3,
+              "explanation": "Спроба повторно зібрати данину завершилася загибеллю Ігоря. Адаптовано з УЦОЯО, НМТ-2025, №2: https://testportal.gov.ua/wp-content/uploads/2024/12/NMT_2025_Istoriya_demo_sajt.pdf#page=2"
+            },
+            {
+              "type": "choice",
+              "prompt": "Повторення: у великому давньому землеробському поселенні знайдено рештки зерна й розписані глиняні посудини. Яка культура відома такими поселеннями?",
+              "options": [
+                "Скіфська",
+                "Трипільська",
+                "Черняхівська",
+                "Козацька"
+              ],
+              "answer": 1,
+              "explanation": "Осілі землероби-трипільці відомі великими поселеннями та мальованою керамікою."
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "title": "Відсотки й пропорції: ціна, шкала та частини",
+          "minutes": 15,
+          "guess": {
+            "prompt": "Скін коштує 500 грн. Знижка 20%, потім ціна зростає на 20%. Що вийде?",
+            "options": [
+              "500 грн",
+              "480 грн",
+              "400 грн"
+            ],
+            "answer": 1,
+            "why": "500 → 400 → 480. Другі 20% рахують від 400, а не від 500."
+          },
+          "sections": [
+            {
+              "heading": "Шкала відсотків",
+              "text": "100%  [■■■■■■■■■■]  200 грн\n10%    [■□□□□□□□□□]    20 грн\n15% = 10% + 5% = 20 + 10 = 30 грн.\nАбо 200 × 0,15 = 30. Відсоток — частина від ста."
+            },
+            {
+              "heading": "Частини й зворотний рахунок",
+              "text": "2 : 5 = 7 рівних частин, тому сума кратна 7.\nБуло 100% → забрали 20% → лишилося 80%. Якщо після ще 60 грн лишилося 50%, то 30% = 60 грн, всі 100% = 200 грн."
+            },
+            {
+              "heading": "Два короткі повторення",
+              "text": "У прямокутному трикутнику гострі кути разом дають 90°.\nКвадратне рівняння: x² − 7x + 10 = (x − 2)(x − 5) = 0. Корені 2 і 5."
+            }
+          ],
+          "questions": [
+            {
+              "type": "number",
+              "prompt": "У магазині знижка 15% на товар за 240 грн. На скільки гривень зменшиться ціна?",
+              "answer": 36,
+              "explanation": "240 × 0,15 = 36 грн. Не плутай з остаточною ціною 204 грн."
+            },
+            {
+              "type": "choice",
+              "prompt": "Кількість двох типів деталей співвідноситься як 2 : 3. Якою може бути їхня загальна кількість?",
+              "options": [
+                "42",
+                "56",
+                "65",
+                "72"
+              ],
+              "answer": 2,
+              "explanation": "Усього 5 частин, тож сума кратна 5: 65 = 13 × 5. Адаптовано з УЦОЯО, НМТ-2026, №3: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_matematyka_demo.pdf#page=2"
+            },
+            {
+              "type": "number",
+              "prompt": "З гаманця витратили 30% початкової суми, а потім ще 120 грн. Залишилась половина початкової суми. Скільки гривень залишилося?",
+              "answer": 300,
+              "explanation": "70% − 50% = 20% = 120 грн. Уся сума 600 грн, половина 300. Адаптовано з УЦОЯО, НМТ-2026, №7: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_matematyka_demo.pdf#page=3"
+            },
+            {
+              "type": "number",
+              "prompt": "Повторення: у прямокутному трикутнику сума двох кутів дорівнює 125°. Знайди менший гострий кут у градусах.",
+              "answer": 35,
+              "explanation": "90° + 35° = 125°, інший гострий — 55°. Менший 35°. Адаптовано з УЦОЯО, НМТ-2023, №4: https://testportal.gov.ua/wp-content/uploads/2023/03/NMT_2023_Matematyka_demo-1.pdf#page=2"
+            },
+            {
+              "type": "number",
+              "prompt": "Повторення: знайди менший корінь рівняння x² − 5x + 6 = 0.",
+              "answer": 2,
+              "explanation": "(x − 2)(x − 3) = 0. Корені 2 та 3, менший — 2."
+            }
+          ]
+        },
+        {
+          "subject": "uk",
+          "title": "Наголос: за́мок чи замо́к?",
+          "minutes": 12,
+          "guess": {
+            "prompt": "Що зображено, коли кажуть «замо́к»?",
+            "options": [
+              "Фортецю",
+              "Ключ і механізм замикання"
+            ],
+            "answer": 1,
+            "why": "За́мок — будівля, замо́к — те, що замикають ключем. Один наголос змінює значення."
+          },
+          "sections": [
+            {
+              "heading": "Піймай сильний склад",
+              "text": "Скажи вголос: за́-мок — за-мо́к. Наголос виділяє голосний у складі. В українській його місце не завжди передбачуване: дро́ва, кори́сний, напі́й."
+            },
+            {
+              "heading": "Короткі комбінації",
+              "text": "Кори́сний напі́й, украї́нський літо́пис. Завда́ння, чита́ння, навча́ння — наголос на -а́ння. Катало́г — на останньому складі."
+            },
+            {
+              "heading": "Пастка: ОКРІМ",
+              "text": "У тесті наголоси правильні в усіх рядках, ОКРІМ одного? Шукай саме помилку. Повторення: пальці — з ь, менший — без ь після н."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Який наголос позначено правильно?",
+              "options": [
+                "ко́рисний",
+                "кори́сний",
+                "корисни́й"
+              ],
+              "answer": 1,
+              "explanation": "Кори́сний — наголошений другий склад. Адаптовано з УЦОЯО, НМТ-2026, №2: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_ukrayinska-mova_demo.pdf#page=2"
+            },
+            {
+              "type": "choice",
+              "prompt": "У якому словосполученні всі наголоси правильні?",
+              "options": [
+                "укра́їнський лі́топис",
+                "украї́нський літопи́с",
+                "украї́нський літо́пис",
+                "українськи́й літо́пис"
+              ],
+              "answer": 2,
+              "explanation": "Украї́нський, літо́пис. Адаптовано з УЦОЯО, НМТ-2024, №2: https://testportal.gov.ua/wp-content/uploads/2024/02/NMT_2024-Ukr_mova-Demo_cajt.pdf#page=2"
+            },
+            {
+              "type": "choice",
+              "prompt": "У якому реченні слово позначено правильним наголосом?",
+              "options": [
+                "Ми виконали за́вдання.",
+                "Я відкрив новий ката́лог.",
+                "Ми прочитали новий літо́пис.",
+                "На столі стояв на́пій."
+              ],
+              "answer": 2,
+              "explanation": "Правильно: завда́ння, катало́г, літо́пис, напі́й."
+            },
+            {
+              "type": "choice",
+              "prompt": "Обери рядок, де є ПОМИЛКА в наголосі.",
+              "options": [
+                "навча́ння, чита́ння",
+                "напі́й, дро́ва",
+                "кори́сний, катало́г",
+                "ка́талог, завда́ння"
+              ],
+              "answer": 3,
+              "explanation": "Правильно катало́г, а не ка́талог; усі інші позначені правильно."
+            },
+            {
+              "type": "choice",
+              "prompt": "Повторення. Де треба вписати м’який знак замість крапок?",
+              "options": [
+                "мен..ший",
+                "тон..ший",
+                "л..он",
+                "кін..чик"
+              ],
+              "answer": 2,
+              "explanation": "Пишемо льон, але менший, тонший, кінчик без ь у вказаному місці."
+            }
+          ]
+        },
+        {
+          "subject": "en",
+          "title": "Reading: find the clue, Past Simple vs Continuous",
+          "minutes": 12,
+          "guess": {
+            "prompt": "I was fixing a robot when the lights went out. Що тривало до раптового вимкнення?",
+            "options": [
+              "The lights went out",
+              "I was fixing a robot"
+            ],
+            "answer": 1,
+            "why": "Was fixing — тривала дія; went out — коротка подія."
+          },
+          "sections": [
+            {
+              "heading": "Read the story",
+              "text": "Last Friday, Alex joined a game jam at a local library. He wanted to work on the graphics, but the team already had an artist. While they were discussing ideas, their laptop suddenly stopped working. Alex offered his old laptop, which he had brought for coding. The team finished a simple game just before the deadline. Alex enjoyed the event because he learnt how to solve problems with other people. He plans to return next month."
+            },
+            {
+              "heading": "Не перекладай усе",
+              "text": "Шукай доказ: «just before the deadline» = незадовго до дедлайну. Якщо в опції є слово з тексту, це ще не доказ. Перевір, що збігається сенс."
+            },
+            {
+              "heading": "Два минулі часи",
+              "text": "──────── was coding ────────\n                         ● power went out\nPast Continuous = was/were + -ing (фон, процес). Past Simple = завершена подія. Не став -ing до короткої події автоматично."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Why did Alex offer his laptop?",
+              "options": [
+                "He wanted to sell it.",
+                "The team's laptop stopped working.",
+                "He wanted to become an artist.",
+                "The library asked him to bring it."
+              ],
+              "answer": 1,
+              "explanation": "Доказ: «their laptop suddenly stopped working». Авторське завдання за форматом УЦОЯО, НМТ-2026, Task 2 №6/8: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_anglijska-mova_demo.pdf#page=3"
+            },
+            {
+              "type": "choice",
+              "prompt": "Why was Alex happy with the event?",
+              "options": [
+                "He won first prize.",
+                "He designed all the graphics.",
+                "He learnt to solve problems as part of a team.",
+                "He earned money from the game."
+              ],
+              "answer": 2,
+              "explanation": "Доказ: «he learnt how to solve problems with other people». Авторське, за форматом УЦОЯО, НМТ-2026, №10: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_anglijska-mova_demo.pdf#page=4"
+            },
+            {
+              "type": "choice",
+              "prompt": "When did the team finish the game?",
+              "options": [
+                "After the deadline",
+                "Before the deadline",
+                "The following month",
+                "Before Alex arrived"
+              ],
+              "answer": 1,
+              "explanation": "«Just before the deadline» — безпосередньо перед кінцевим терміном."
+            },
+            {
+              "type": "choice",
+              "prompt": "Choose the form that shows an action in progress in the past: While the players ___ the map, the server suddenly crashed.",
+              "options": [
+                "were explore",
+                "are exploring",
+                "was exploring",
+                "were exploring"
+              ],
+              "answer": 3,
+              "explanation": "Were exploring — процес у минулому, crashed — раптова завершена подія."
+            },
+            {
+              "type": "choice",
+              "prompt": "Yesterday, an engineer ___ a simpler way to connect the sensors.",
+              "options": [
+                "has found",
+                "finds",
+                "found",
+                "finding"
+              ],
+              "answer": 2,
+              "explanation": "Yesterday → завершена минула подія, Past Simple: found. Адаптовано з УЦОЯО, НМТ-2024, №28 (нове речення): https://testportal.gov.ua/wp-content/uploads/2024/02/NMT_2024-Angl_mova-Demo_sajt.pdf#page=7"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
