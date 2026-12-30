@@ -1063,6 +1063,365 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "lessons": [
+        {
+          "subject": "history",
+          "title": "Три князі — три стратегії: Ольга, Святослав, Ярослав",
+          "minutes": 12,
+          "guess": {
+            "prompt": "Чому Ользі знадобилися нові правила данини?",
+            "options": [
+              "Русь програла морський похід",
+              "Ігор зажадав данину вдруге"
+            ],
+            "answer": 1,
+            "why": "Друга вимога → повстання деревлян → загибель Ігоря в 945 р. Ольга змінила систему збору данини."
+          },
+          "sections": [
+            {
+              "heading": "Ольга: правила замість хаосу",
+              "text": "Уроки = скільки платити.\nПогости = де збирати данину.\nОльга впорядкувала збір після загибелі Ігоря. Вона прийняла християнство особисто."
+            },
+            {
+              "heading": "Святослав: зовнішня політика",
+              "text": "Син Ольги. Походи проти Хозарського каганату й на Балкани. Хотів утвердитися на Дунаї. Не плутай воєнні походи з реформою данини."
+            },
+            {
+              "heading": "Ярослав: держава з правилами",
+              "text": "1019–1054: початок укладання «Руської правди», династичні шлюби, розвиток книжності. 1051: Іларіон став київським митрополитом. Важливо: Володимир охрестив Русь раніше, 988 р."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Уяви, що княгиня наказала встановити постійну суму данини. Як називали цю норму?",
+              "options": [
+                "Погост",
+                "Урок",
+                "Полюддя",
+                "Ярлик"
+              ],
+              "answer": 1,
+              "explanation": "Урок — визначений розмір данини, погост — місце її збору."
+            },
+            {
+              "type": "choice",
+              "prompt": "Хто прагнув закріпитися в Переяславці на Дунаї?",
+              "options": [
+                "Ярослав Мудрий",
+                "Ігор",
+                "Святослав",
+                "Ольга"
+              ],
+              "answer": 2,
+              "explanation": "Святослав здійснював походи на Балкани й планував утвердитися на Дунаї. Адаптовано з УЦОЯО: ЗНО-2016, №55, фрагмент 4: https://testportal.gov.ua/wp-content/uploads/2017/01/ZVIT_ZNO_2016_Tom_2.pdf#page=59"
+            },
+            {
+              "type": "choice",
+              "prompt": "За правління кого Іларіона поставили митрополитом Київським?",
+              "options": [
+                "Ігоря",
+                "Святослава",
+                "Володимира Великого",
+                "Ярослава Мудрого"
+              ],
+              "answer": 3,
+              "explanation": "1051 р., за Ярослава Мудрого. За даними завдання ЗНО-2016, №33 (формулювання скорочено, варіанти збережено): https://testportal.gov.ua/wp-content/uploads/2017/01/ZVIT_ZNO_2016_Tom_2.pdf#page=52"
+            },
+            {
+              "type": "choice",
+              "prompt": "Яка пара правильно поєднує князя та його справу?",
+              "options": [
+                "Ольга — похід на Балкани",
+                "Святослав — «Руська правда»",
+                "Ярослав — початок укладання «Руської правди»",
+                "Ігор — хрещення Русі у 988 р."
+              ],
+              "answer": 2,
+              "explanation": "Найдавнішу частину «Руської правди» пов’язують з Ярославом. Ольга реформувала данину, Святослав здійснював походи."
+            },
+            {
+              "type": "choice",
+              "prompt": "Повторення: що сталося раніше?",
+              "options": [
+                "Хрещення Русі Володимиром",
+                "Загибель Ігоря",
+                "Поставлення Іларіона митрополитом",
+                "Початок князювання Ярослава в Києві у 1019 р."
+              ],
+              "answer": 1,
+              "explanation": "945 → 988 → 1019 → 1051. Спочатку загинув Ігор, потім відбулася реформа Ольги."
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "title": "Трикутники: чи зійдуться три відрізки?",
+          "minutes": 15,
+          "guess": {
+            "prompt": "Три палички: 2 см, 4 см, 6 см. Чи можна зібрати трикутник?",
+            "options": [
+              "Так",
+              "Ні"
+            ],
+            "answer": 1,
+            "why": "2 + 4 = 6. Короткі палички лише ляжуть на одну пряму з найдовшою. Потрібна строга нерівність."
+          },
+          "sections": [
+            {
+              "heading": "Зібрати трикутник",
+              "text": "Уяви три палички з шарнірами. Для сторін a, b, c: |a − b| < c < a + b. Наприклад, 4 і 6: третя сторона більша за 2 і менша за 10. Межі не підходять."
+            },
+            {
+              "heading": "Кути — бюджет 180°",
+              "text": "∠A + ∠B + ∠C = 180°. Якщо A = 50°, B = 60°, то C = 70°. У рівнобедреному два кути при основі рівні. Сторона навпроти більшого кута довша."
+            },
+            {
+              "heading": "Мікроповторення",
+              "text": "Квадрат має периметр 4a. Протилежні сторони паралелограма рівні. Перенесення члена: x² + 1 = 5x → x² − 5x + 1 = 0. Відніми 5x з обох частин."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Якому значенню серед наведених може дорівнювати довжина сторони AC трикутника ABC, якщо AB = 3 см, BC = 10 см?",
+              "options": [
+                "3 см",
+                "5 см",
+                "7 см",
+                "11 см",
+                "15 см"
+              ],
+              "answer": 3,
+              "explanation": "7 < AC < 13. За рівності 3 + 7 = 10 маємо пряму, не трикутник. Лише 11 підходить. ЗНО-2016, математика №8, УЦОЯО: https://testportal.gov.ua/wp-content/uploads/2017/01/ZVIT_ZNO_2016_Tom_2.pdf#page=181"
+            },
+            {
+              "type": "number",
+              "prompt": "У рівнобедреному трикутнику кут при вершині дорівнює 46°. Знайди кут при основі в градусах.",
+              "answer": 67,
+              "explanation": "Два кути при основі однакові: (180 − 46)/2 = 67°."
+            },
+            {
+              "type": "choice",
+              "prompt": "Які твердження правильні? I. Протилежні сторони паралелограма рівні. II. Кожна сторона трикутника коротша за суму двох інших. III. Сторона квадрата дорівнює половині його периметра.",
+              "options": [
+                "Лише I",
+                "Лише I та III",
+                "Лише I та II",
+                "Лише II та III",
+                "I, II та III"
+              ],
+              "answer": 2,
+              "explanation": "I і II правильні. III ні: сторона квадрата P/4, не P/2. За матеріалами УЦОЯО, ЗНО-2021, демонстраційний варіант, №10 (формулювання стисло): https://testportal.gov.ua/wp-content/uploads/2020/09/Matematyka_2021_demoversiya_standart.pdf#page=6"
+            },
+            {
+              "type": "choice",
+              "prompt": "У трикутнику A = 39°, B = 81°, C = 60°. Яка сторона найдовша?",
+              "options": [
+                "AB",
+                "BC",
+                "AC",
+                "Усі однакові"
+              ],
+              "answer": 2,
+              "explanation": "81° — найбільший кут. Протилежна йому сторона AC."
+            },
+            {
+              "type": "choice",
+              "prompt": "Яке рівняння отримаємо, якщо перенести 4x ліворуч у 2x² + 2 = 4x?",
+              "options": [
+                "2x² + 4x + 2 = 0",
+                "2x² − 4x + 2 = 0",
+                "2x² − 4x − 2 = 0",
+                "2x² + 2 = 0"
+              ],
+              "answer": 1,
+              "explanation": "Віднімаємо 4x від обох частин. Праворуч нуль, ліворуч −4x."
+            }
+          ]
+        },
+        {
+          "subject": "uk",
+          "title": "Спрощення: зайва літера чи обов’язкова?",
+          "minutes": 12,
+          "guess": {
+            "prompt": "Як написати повідомлення без орфографічної помилки?",
+            "options": [
+              "Щасливий і чесний",
+              "Щастливий і честний"
+            ],
+            "answer": 0,
+            "why": "Щастя → щасливий; честь → чесний. У цих групах приголосних випадає т."
+          },
+          "sections": [
+            {
+              "heading": "Забираємо зайве",
+              "text": "Вимовляти легше, коли приголосних менше: честь → чесний (стн → сн), проїзд → проїзний (здн → зн), тиждень → тижневий (ждн → жн). Блиск → блиснути (скн → сн)."
+            },
+            {
+              "heading": "Винятки — не видаляй усе підряд",
+              "text": "Пишемо т у словах кістлявий, пестливий, хвастливий, шістнадцять, зап’ястний, хворостняк. У прикметниках від іншомовних слів: контрастний, баластний, форпостний."
+            },
+            {
+              "heading": "Мікроповторення",
+              "text": "Апостроф: дев’ять, п’ю; але серйозний, дебют. Ловушка: спрощення на письмі залежить від правила, а не лише від того, як ти чуєш слово."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "У якому рядку на місці пропусків не потрібно писати літеру?",
+              "options": [
+                "ціліс..ність, балас..ний, проїз..ний",
+                "жаліс..ний, свис..нути, контрас..ний",
+                "блис..нути, тиж..невик, капус..няк",
+                "форпос..ний, ненавис..ний, віс..ник"
+              ],
+              "answer": 2,
+              "explanation": "Блиснути, тижневик, капусняк. В інших рядках зберігаємо т у баластний, контрастний, форпостний. Завдання УЦОЯО: демоваріант ЗНО-2021, №3/27, https://testportal.gov.ua/wp-content/uploads/2020/09/ZNO-2021_Ukr_mova_lit_demovariant_komentar.pdf#page=58"
+            },
+            {
+              "type": "choice",
+              "prompt": "Знайди рядок, де всі слова написано правильно.",
+              "options": [
+                "чесний, радістний, тижневий",
+                "кіслявий, контрасний, корисний",
+                "пестливий, хвастливий, щасливий",
+                "форпосний, проїздний, блиснути"
+              ],
+              "answer": 2,
+              "explanation": "Пестливий і хвастливий — винятки; щасливий — спрощення стл → сл."
+            },
+            {
+              "type": "choice",
+              "prompt": "Обери правильне слово: «_____ автобус».",
+              "options": [
+                "Проїздний",
+                "Проїзний"
+              ],
+              "answer": 1,
+              "explanation": "Проїзд → проїзний: у групі здн випадає д."
+            },
+            {
+              "type": "choice",
+              "prompt": "Апострофа НЕ ТРЕБА писати на місці пропуску в обох словах рядка",
+              "options": [
+                "дев..ятеро ластів..яток",
+                "сер..йозна деб..ютантка",
+                "р..ятівна ін..єкція",
+                "слов..янське плем..я"
+              ],
+              "answer": 1,
+              "explanation": "Серйозна, дебютантка — без апострофа. УЦОЯО, НМТ-2024, демоваріант №5: https://testportal.gov.ua/wp-content/uploads/2024/02/NMT_2024-Ukr_mova-Demo_cajt.pdf#page=2"
+            },
+            {
+              "type": "choice",
+              "prompt": "Де помилка у написанні?",
+              "options": [
+                "шістнадцять",
+                "зап’ястний",
+                "кіслявий",
+                "радісний"
+              ],
+              "answer": 2,
+              "explanation": "Правильно кістлявий. Т зберігається у цьому винятку."
+            }
+          ]
+        },
+        {
+          "subject": "en",
+          "title": "Reading: знайди заголовок і синонім",
+          "minutes": 12,
+          "guess": {
+            "prompt": "A player says: “It wasn’t easy, but I managed to fix it.” What happened?",
+            "options": [
+              "The player succeeded.",
+              "The player gave up."
+            ],
+            "answer": 0,
+            "why": "Managed to = succeeded in doing something. НМТ часто перефразовує думку, а не повторює слова."
+          },
+          "sections": [
+            {
+              "heading": "Read the story",
+              "text": "Nina wanted to build a small game for her cousin. She had never made a game before, so she started with a simple puzzle. At first, the controls were confusing. Instead of adding more features, Nina asked three friends to try her game. They suggested clearer buttons and shorter levels. After making these changes, Nina noticed that her cousin could play without asking for help. She learned that a useful game is not always a complicated one."
+            },
+            {
+              "heading": "Шукай доказ",
+              "text": "Заголовок описує весь текст, не одну деталь. confusing = difficult to understand. Замість пошуку однакового слова шукай однаковий зміст."
+            },
+            {
+              "heading": "Мікроповторення",
+              "text": "its = його/її для одного предмета; their = їхній. Look through = переглядати, щоб знайти потрібне. Читай контекст до й після пропуску. So far = до цього моменту: has/have + V3."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Which title best fits the whole story? You can return to the text.",
+              "options": [
+                "Three friends become professional gamers",
+                "A simpler game works better",
+                "Nina learns a new programming language",
+                "How to win every puzzle"
+              ],
+              "answer": 1,
+              "explanation": "Увесь текст про те, як спрощення зробило гру зручнішою. Авторське за форматом reading НМТ."
+            },
+            {
+              "type": "choice",
+              "prompt": "What does “confusing” mean in “At first, the controls were confusing”?",
+              "options": [
+                "Expensive",
+                "Entertaining",
+                "Difficult to understand",
+                "Easy to remember"
+              ],
+              "answer": 2,
+              "explanation": "Confusing означає «незрозумілий». Друзі запропонували зробити кнопки зрозумілішими."
+            },
+            {
+              "type": "choice",
+              "prompt": "Why did Nina ask her friends to try the game? (She asked them instead of adding more features.)",
+              "options": [
+                "To test how easy it was to use",
+                "To sell the game immediately",
+                "To learn the rules of a different game",
+                "To make the levels longer"
+              ],
+              "answer": 0,
+              "explanation": "З відгуків друзів вона зрозуміла, що треба зробити керування простішим. Доказ — clearer buttons and shorter levels."
+            },
+            {
+              "type": "choice",
+              "prompt": "What a robot looks like depends on ___ purpose.",
+              "options": [
+                "their",
+                "its",
+                "his",
+                "her"
+              ],
+              "answer": 1,
+              "explanation": "A robot — один неістотний предмет, тому its purpose. УЦОЯО, НМТ-2026, демоваріант Task 6 №28: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_anglijska-mova_demo.pdf#page=7"
+            },
+            {
+              "type": "choice",
+              "prompt": "Nina ___ the feedback twice so far to find the most common problems.",
+              "options": [
+                "has looked through",
+                "looked through",
+                "has looked down",
+                "is looking out"
+              ],
+              "answer": 0,
+              "explanation": "So far = до цього моменту, тому Present Perfect (has + looked). Look through = переглядати. Авторське повторення, лексика за НМТ-2026 Task 5 №24: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_anglijska-mova_demo.pdf#page=7"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
