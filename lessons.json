@@ -1422,6 +1422,368 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "lessons": [
+        {
+          "subject": "history",
+          "title": "Русь: як князі домовлялися і чому роздробленість посилилася",
+          "minutes": 12,
+          "guess": {
+            "prompt": "Уяви три князівства: князі сперечаються, а половці нападають. Що допоможе їм діяти разом?",
+            "options": [
+              "Узгодити володіння й спільну оборону",
+              "Розпочати ще одну міжусобицю"
+            ],
+            "answer": 0,
+            "why": "Такою була мета домовленостей князів у Любечі. Але домовленість не гарантувала кінця конфліктів."
+          },
+          "sections": [
+            {
+              "heading": "1054 → 1097: спадщина Ярослава",
+              "text": "Після смерті Ярослава князі суперничали за владу. Любецький з’їзд 1097 р.: домовилися про спадкові володіння (отчини) та спільну боротьбу з половцями."
+            },
+            {
+              "heading": "1113 → 1132: пауза в роздробленості",
+              "text": "Володимир Мономах князював у Києві у 1113–1125 рр., його син Мстислав — до 1132 р. За них єдність Русі тимчасово зміцнилася. Після смерті Мстислава роздробленість посилилася."
+            },
+            {
+              "heading": "Пастка НМТ",
+              "text": "Любецький з’їзд не означав миттєвого розпаду. Мономах написав «Повчання дітям». Не плутай його з Володимиром Великим, який охрестив Русь. Літопис пов’язує подорож Ольги до Константинополя з її особистим хрещенням."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "У якому році на з’їзді князів ухвалили рішення: «Кожен хай держить отчину свою»?",
+              "options": [
+                "1054 р.",
+                "1097 р.",
+                "1113 р.",
+                "1187 р."
+              ],
+              "answer": 1,
+              "explanation": "1097 — Любецький з’їзд. ЗНО-2013, перша сесія, №4, уривок скорочено; УЦОЯО: https://testportal.gov.ua/wp-content/uploads/2017/01/Report2013.pdf#page=93"
+            },
+            {
+              "type": "choice",
+              "prompt": "Що було метою домовленостей у Любечі?",
+              "options": [
+                "Ліквідувати всі князівства",
+                "Закріпити спадкові володіння та узгодити боротьбу з половцями",
+                "Запровадити християнство",
+                "Захопити Константинополь"
+              ],
+              "answer": 1,
+              "explanation": "Князі прагнули обмежити міжусобиці й разом протистояти половцям. Конфлікти після з’їзду не зникли."
+            },
+            {
+              "type": "choice",
+              "prompt": "Хто став великим князем київським у 1113 році?",
+              "options": [
+                "Ігор",
+                "Ярослав Мудрий",
+                "Володимир Мономах",
+                "Данило Романович"
+              ],
+              "answer": 2,
+              "explanation": "1113–1125 — князювання Володимира Мономаха."
+            },
+            {
+              "type": "choice",
+              "prompt": "Обери подію, після якої роздробленість Русі значно посилилася.",
+              "options": [
+                "Смерть Мстислава Великого у 1132 р.",
+                "Хрещення Русі у 988 р.",
+                "Укладення договору Олега з Візантією",
+                "Загибель Святослава"
+              ],
+              "answer": 0,
+              "explanation": "Після 1132 р. князівства дедалі більше діяли самостійно."
+            },
+            {
+              "type": "choice",
+              "prompt": "З якою подією літопис пов’язує посольство Ольги до Константинополя?",
+              "options": [
+                "Прийняття княгинею християнства",
+                "Повернення деревлян під владу Києва",
+                "Розпуск варязьких дружин",
+                "Оголошення війни Хозарському каганатові"
+              ],
+              "answer": 0,
+              "explanation": "Особисте хрещення Ольги, не хрещення всієї Русі. Адаптовано за ЗНО-2013, перша сесія, №2, УЦОЯО: https://testportal.gov.ua/wp-content/uploads/2017/01/Report2013.pdf#page=93"
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "title": "Рівні трикутники: як зафіксувати форму",
+          "minutes": 15,
+          "guess": {
+            "prompt": "Дві палички однакового набору довжин з’єднані шарніром. Чи визначають тільки ці дві довжини один трикутник?",
+            "options": [
+              "Так, завжди",
+              "Ні, можна змінювати кут між ними"
+            ],
+            "answer": 1,
+            "why": "Поки шарнір рухається, третя сторона змінюється. Зафіксуй кут МІЖ паличками — отримаєш одну форму."
+          },
+          "sections": [
+            {
+              "heading": "Три способи зафіксувати форму",
+              "text": "SSS — три сторони.\nSAS — дві сторони й кут МІЖ ними.\nASA — сторона й два прилеглі кути.\nТрикутники рівні, якщо при накладанні всі відповідні вершини збігаються."
+            },
+            {
+              "heading": "Деталі, що збігаються",
+              "text": "ΔABC = ΔKLM означає A ↔ K, B ↔ L, C ↔ M. Тому AB = KL, BC = LM, AC = KM. Однакові три кути без довжин не гарантують рівності."
+            },
+            {
+              "heading": "Ловушка: медіана ≠ бісектриса",
+              "text": "Медіана AM ділить BC навпіл. Два трикутники мають рівні основи BM і MC та спільну висоту, отже рівні площі, але не обов’язково рівні форми."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "AB = DE, AC = DF, ∠A = ∠D. За якою ознакою ΔABC та ΔDEF рівні?",
+              "options": [
+                "За трьома кутами",
+                "За двома сторонами й кутом між ними",
+                "За двома сторонами без кута",
+                "За однією стороною"
+              ],
+              "answer": 1,
+              "explanation": "Кут A між AB і AC, кут D між DE і DF. Це SAS."
+            },
+            {
+              "type": "number",
+              "prompt": "Відомо, що ΔABC = ΔPQR, AB = 7 см, BC = 9 см, AC = 11 см. Знайди QR у сантиметрах.",
+              "answer": 9,
+              "explanation": "B ↔ Q, C ↔ R. Тому QR = BC = 9."
+            },
+            {
+              "type": "choice",
+              "prompt": "Є дві пари відповідних рівних сторін. Яка додаткова умова точно гарантує рівність трикутників?",
+              "options": [
+                "Рівний кут між цими сторонами",
+                "Однаковий колір",
+                "Однаковий довільний кут, не обов’язково між заданими сторонами",
+                "Рівна довжина тільки однієї з цих сторін"
+              ],
+              "answer": 0,
+              "explanation": "SAS потребує саме включеного кута. Довільний кут може не визначати єдину форму."
+            },
+            {
+              "type": "choice",
+              "prompt": "У довільному трикутнику ABC проведено медіану AM. Які твердження правильні? I. BM = MC. II. AM ділить кут A навпіл. III. Площі ABM і ACM рівні.",
+              "options": [
+                "Лише I",
+                "Лише I та II",
+                "Лише I та III",
+                "Лише II та III",
+                "I, II та III"
+              ],
+              "answer": 2,
+              "explanation": "Медіана ділить основу навпіл, висота спільна, тому I та III. II не завжди. НМТ-2026, демоваріант №10 (без рисунка, умова самодостатня): https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_matematyka_demo.pdf#page=4"
+            },
+            {
+              "type": "choice",
+              "prompt": "Спрости вираз a(a + 2b) − (a + b)².",
+              "options": [
+                "4ab + b²",
+                "4ab − b²",
+                "−b²",
+                "2ab − b²",
+                "b²"
+              ],
+              "answer": 2,
+              "explanation": "Розкрий дужки: a² + 2ab − a² − 2ab − b² = −b². НМТ-2024, демоваріант №8, УЦОЯО: https://testportal.gov.ua/wp-content/uploads/2024/02/NMT_2024-Matematyka-Demo_sajt.pdf#page=3"
+            }
+          ]
+        },
+        {
+          "subject": "uk",
+          "title": "Чергування звуків: нога → нозі → ніжка",
+          "minutes": 12,
+          "guess": {
+            "prompt": "Як правильно сказати: «Я стою на одній ...»?",
+            "options": [
+              "ногі",
+              "нозі"
+            ],
+            "answer": 1,
+            "why": "Перед -і звук г чергується із з: нога → нозі."
+          },
+          "sections": [
+            {
+              "heading": "Приголосні змінюють форму",
+              "text": "г → з → ж: нога — нозі — ніжка.\nк → ц → ч: рука — руці — ручка.\nх → с → ш: вухо — у вусі — вушко."
+            },
+            {
+              "heading": "Голосні теж чергуються",
+              "text": "У багатьох словах о, е у відкритому складі переходять в і у закритому: ніс — носа, піч — печі. Не механічно в кожному слові."
+            },
+            {
+              "heading": "Суфікси й повторення",
+              "text": "г, ж, з + -ськ- → -зьк- (Прага → празький); к, ч, ц → -цьк- (козак → козацький); х, ш, с → -ськ- (чех → чеський). Не плутай чергування зі спрощенням: честь → чесний."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "У якому варіанті правильно вжито форму слова «рука»?",
+              "options": [
+                "На рукі",
+                "На руці",
+                "На ручі",
+                "На рукці"
+              ],
+              "answer": 1,
+              "explanation": "к → ц перед закінченням -і: рука — на руці."
+            },
+            {
+              "type": "choice",
+              "prompt": "Яка пара ілюструє чергування о — і?",
+              "options": [
+                "Стіл — столи",
+                "Книга — книзі",
+                "Рука — ручка",
+                "Ліс — ліси"
+              ],
+              "answer": 0,
+              "explanation": "Стіл — столи: у закритому складі і, у відкритому о."
+            },
+            {
+              "type": "choice",
+              "prompt": "Прикметники з -зьк- можна утворити від усіх назв у якому рядку?",
+              "options": [
+                "Париж, Павлоград, Запоріжжя",
+                "Рига, Будапешт, Кароліно-Бугаз",
+                "Люксембург, Збараж, Острог",
+                "Андалузія, Устилуг, Дрогобич"
+              ],
+              "answer": 2,
+              "explanation": "Люксембурзький, збаразький, острозький. УЦОЯО, НМТ-2026, демоваріант №5: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_ukrayinska-mova_demo.pdf#page=2"
+            },
+            {
+              "type": "choice",
+              "prompt": "Утвори прикметник від слова «козак».",
+              "options": [
+                "Козакський",
+                "Козацький",
+                "Козазький",
+                "Козачський"
+              ],
+              "answer": 1,
+              "explanation": "к + -ськ- → -цьк-: козацький."
+            },
+            {
+              "type": "choice",
+              "prompt": "Де в усіх словах відбувається спрощення на письмі?",
+              "options": [
+                "корис..ний, балас..ний, проїз..ний",
+                "безжаліс..ний, кіс..лявий, щас..ливий",
+                "блис..нути, влас..ний, щотиж..невий",
+                "ненавис..ний, швидкіс..ний, форпос..ний",
+                "зап’яс..ний, радіс..ний, контрас..ний"
+              ],
+              "answer": 2,
+              "explanation": "Блиснути, власний, щотижневий. У баластний, кістлявий, форпостний, зап’ястний, контрастний т залишається. ЗНО-2016, №15, УЦОЯО: https://testportal.gov.ua/wp-content/uploads/2017/01/ZVIT_ZNO_2016_Tom_2.pdf#page=15"
+            }
+          ]
+        },
+        {
+          "subject": "en",
+          "title": "Reading: причини та наслідки + a/an/the",
+          "minutes": 12,
+          "guess": {
+            "prompt": "“The printer stopped, so we checked the cable.” Which part tells us the result?",
+            "options": [
+              "The printer stopped.",
+              "We checked the cable."
+            ],
+            "answer": 1,
+            "why": "So introduces a result. Because introduces a reason."
+          },
+          "sections": [
+            {
+              "heading": "Read the story",
+              "text": "Leo decided to print a small robot part before a school exhibition. The first print failed because the plastic did not stick to the surface. He thought the printer was broken, but his sister suggested cleaning the surface first. After he cleaned it, the second print worked. Leo took both parts to the exhibition instead of hiding the failed one. He wanted visitors to see how testing a simple idea can solve a problem."
+            },
+            {
+              "heading": "Причина → наслідок",
+              "text": "Because = причина; so = результат; instead of = замість. Текст можна перечитати: «До конспекту» → «Продовжити тест». Не вгадуй, шукай підтвердження."
+            },
+            {
+              "heading": "A/an/the",
+              "text": "A robot — один, ще не конкретний. An engineer — перед голосним звуком. The robot — уже відомий. Не літери, а звуки: a university, an hour."
+            }
+          ],
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Why did the first print fail?",
+              "options": [
+                "The computer lost its files.",
+                "The plastic did not stick.",
+                "Leo used the wrong model.",
+                "His sister turned off the printer."
+              ],
+              "answer": 1,
+              "explanation": "Причина прямо в тексті: because the plastic did not stick. Авторське за форматом НМТ-2026 Task 2."
+            },
+            {
+              "type": "choice",
+              "prompt": "What made the second print successful?",
+              "options": [
+                "Leo cleaned the surface.",
+                "Leo bought a new printer.",
+                "The exhibition was cancelled.",
+                "His sister replaced the motor."
+              ],
+              "answer": 0,
+              "explanation": "Доказ: After he cleaned it, the second print worked. Причина — очищення поверхні."
+            },
+            {
+              "type": "choice",
+              "prompt": "Which statement is NOT true according to the text?",
+              "options": [
+                "Leo was preparing for an exhibition.",
+                "His sister advised him to clean the surface.",
+                "Leo took both parts to the exhibition.",
+                "Leo tried to hide the failed print."
+              ],
+              "answer": 3,
+              "explanation": "Він узяв обидві деталі замість того, щоб приховати невдалу. Авторське за форматом НМТ-2026 Task 2 №7 (EXCEPT): https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_anglijska-mova_demo.pdf#page=3"
+            },
+            {
+              "type": "choice",
+              "prompt": "Leo met ___ engineer at the exhibition. ___ engineer showed him a new design.",
+              "options": [
+                "a / An",
+                "an / The",
+                "the / A",
+                "an / An"
+              ],
+              "answer": 1,
+              "explanation": "Перша згадка — an engineer (голосний звук); повторна згадка конкретної людини — the engineer."
+            },
+            {
+              "type": "choice",
+              "prompt": "The owner stayed at home. ___ rushing over to the station, he asked the officers to help identify the dog.",
+              "options": [
+                "except for",
+                "instead of",
+                "owing to",
+                "aside from"
+              ],
+              "answer": 1,
+              "explanation": "Instead of + V-ing = замість того, щоб щось зробити. Адаптовано за НМТ-2026, Task 5 №25: https://testportal.gov.ua/wp-content/uploads/2026/01/NMT-2026_anglijska-mova_demo.pdf#page=7"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
